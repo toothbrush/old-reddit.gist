@@ -3,7 +3,7 @@
 // @namespace    https://github.com/toothbrush/old-reddit.gist
 // @updateURL    https://raw.githack.com/toothbrush/old-reddit.gist/main/old-reddit.user.js
 // @downloadURL  https://raw.githack.com/toothbrush/old-reddit.gist/main/old-reddit.user.js
-// @version      0.8
+// @version      0.9
 // @description  Force old.reddit.com everywhere, and make it flow on mobile.
 // @author       toothbrush
 // @match        *://reddit.com/*
@@ -93,11 +93,18 @@
     "  .content { max-width: 100vw; overflow-x: hidden; }",
     "  pre, code { white-space: pre-wrap !important; word-break: break-word; }",
     "}",
-    // Synthesised dark mode: old reddit is light-only. The root background
-    // inverts too, so #fff renders black; media is inverted back.
     "@media (prefers-color-scheme: dark) {",
-    "  html { filter: invert(1) hue-rotate(180deg); background: #fff; }",
-    "  img, picture, video, iframe { filter: invert(1) hue-rotate(180deg); }",
+    "  body { background-color: #002b2b !important; color: #cccccc; }",
+    "  #header { background: #003838 !important; border-color: #004848 !important; }",
+    "  .side { background: transparent !important; }",
+    "  .usertext-body, .usertext-body .md { background: transparent !important; border-color: #335555 !important; }",
+    "  .md, .entry .title, .tagline { color: #cccccc; }",
+    "  a, .md a { color: #7ab8ff; }",
+    "  a.title, .thing .title a { color: #e6e6e6; }",
+    "  a.title:visited, .thing.visited .title a { color: #9a9a9a; }",
+    "  .md pre, .md code { background: #1e1e1e !important; border-color: #333333 !important; color: #dddddd; }",
+    "  .md blockquote { border-left-color: #555555; color: #aaaaaa; }",
+    "  textarea, input, select, button { background: #1e1e1e; color: #dddddd; border-color: #444444; }",
     "}",
   ].join("\n");
 
