@@ -3,7 +3,7 @@
 // @namespace    https://github.com/toothbrush/old-reddit.gist
 // @updateURL    https://raw.githack.com/toothbrush/old-reddit.gist/main/old-reddit.user.js
 // @downloadURL  https://raw.githack.com/toothbrush/old-reddit.gist/main/old-reddit.user.js
-// @version      0.9
+// @version      1.0
 // @description  Force old.reddit.com everywhere, and make it flow on mobile.
 // @author       toothbrush
 // @match        *://reddit.com/*
@@ -93,8 +93,11 @@
     "  .content { max-width: 100vw; overflow-x: hidden; }",
     "  pre, code { white-space: pre-wrap !important; word-break: break-word; }",
     "}",
+    ".link .usertext-body .md { background-color: #fafafa !important; color: #222222 !important; }",
     "@media (prefers-color-scheme: dark) {",
     "  body { background-color: #002b2b !important; color: #cccccc; }",
+    "  .thing, .thing .entry, .expando, form.usertext { background-color: transparent !important; }",
+    "  .link .usertext-body .md { background-color: transparent !important; color: #cccccc !important; }",
     "  #header { background: #003838 !important; border-color: #004848 !important; }",
     "  .side { background: transparent !important; }",
     "  .usertext-body, .usertext-body .md { background: transparent !important; border-color: #335555 !important; }",
@@ -108,8 +111,23 @@
     "}",
   ].join("\n");
 
+  function dropSubredditStyles() {
+    document.querySelectorAll("link[title='applied_subreddit_stylesheet']").forEach(function (l) {
+      l.disabled = true;
+      l.remove();
+    });
+  }
+
+  var styleWatch = new MutationObserver(dropSubredditStyles);
+  styleWatch.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () {
+    dropSubredditStyles();
+    styleWatch.disconnect();
+  });
+
   function setup() {
     fixViewport();
+    dropSubredditStyles();
     var style = document.createElement("style");
     style.textContent = css;
     (document.head || document.documentElement).appendChild(style);
